@@ -6,7 +6,7 @@ export const profile = {
   shortName: 'Tohedul Hassan',
   role: 'Senior Software Engineer',
   focus: 'Core banking, payments and enterprise platforms',
-  location: 'Chattogram, Bangladesh',
+  location: 'Bangladesh',
   email: 'tohid2295@gmail.com',
   // Digits only, with country code. Fill in to show a WhatsApp link on the site.
   whatsapp: '',
@@ -115,13 +115,6 @@ export const projects = [
     ],
     stack: ['C#', 'ASP.NET', 'WCF', 'REST / SOAP', 'Oracle'],
   },
-]
-
-export const publicCode = [
-  { name: 'University management system', tech: 'ASP.NET MVC', url: 'https://github.com/TohidHasan/University-Management-System' },
-  { name: 'Diagnostic centre billing', tech: 'ASP.NET Web Forms', url: 'https://github.com/TohidHasan/Asp.Net-Digonstic-Center-MS' },
-  { name: 'Employee CRUD API', tech: 'ASP.NET, C#', url: 'https://github.com/TohidHasan/CRUD-Restful-API' },
-  { name: 'Multi-step registration form', tech: 'PHP', url: 'https://github.com/TohidHasan/Registration-form' },
 ]
 
 export const experience = [

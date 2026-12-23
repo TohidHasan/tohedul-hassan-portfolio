@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Header } from './components/Header'
 import { Portrait } from './components/Portrait'
 import { RouteMap } from './components/RouteMap'
-import { education, experience, languages, profile, projects, publicCode, skills, training } from './data/profile'
+import { education, experience, languages, profile, projects, skills, training } from './data/profile'
 
 function CopyEmail() {
   const [status, setStatus] = useState('Copy address')
@@ -51,7 +51,7 @@ export function App() {
         <section className="wrap" id="projects">
           <div className="section-head">
             <h2>Selected projects</h2>
-            <p>These are client and employer systems, so the source is private. I am happy to talk through how they work.</p>
+            <p>My work is confidential and lives in company repositories, so there is no public source code. I can describe my role and approach.</p>
           </div>
           <div className="projects">
             {projects.map((p) => (
@@ -68,17 +68,6 @@ export function App() {
                 </div>
               </article>
             ))}
-          </div>
-          <div className="public-code">
-            <h3>Early work on GitHub</h3>
-            <ul>
-              {publicCode.map((r) => (
-                <li key={r.url}>
-                  <a href={r.url} target="_blank" rel="noreferrer">{r.name}</a>
-                  <span>{r.tech}</span>
-                </li>
-              ))}
-            </ul>
           </div>
         </section>
 
