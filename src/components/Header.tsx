@@ -4,6 +4,7 @@ import { profile } from '../data/profile'
 const links = [
   ['Payments', '#payments'],
   ['Projects', '#projects'],
+  ['Services', '#services'],
   ['Experience', '#experience'],
   ['Skills', '#skills'],
   ['Contact', '#contact'],
@@ -12,6 +13,27 @@ const links = [
 export function Header() {
   const [open, setOpen] = useState(false)
   const [dark, setDark] = useState(() => document.documentElement.dataset.theme === 'dark')
+
+  const [current, setCurrent] = useState('')
+
+  // Marks the nav link for whichever section sits just below the header.
+  useEffect(() => {
+    function update() {
+      const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4
+      const passed = links.filter(([, href]) => {
+        const section = document.querySelector(href)
+        return section && section.getBoundingClientRect().top <= window.innerHeight * 0.35
+      })
+      setCurrent((atEnd ? links[links.length - 1] : passed[passed.length - 1])?.[1] ?? '')
+    }
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    return () => {
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+    }
+  }, [])
 
   useEffect(() => {
     if (!open) return
@@ -37,7 +59,7 @@ export function Header() {
         <a className="brand" href="#top">{profile.shortName}</a>
         <nav id="site-nav" className={open ? 'open' : ''} aria-label="Main">
           {links.map(([label, href]) => (
-            <a key={href} href={href} onClick={() => setOpen(false)}>{label}</a>
+            <a key={href} href={href} aria-current={current === href ? 'location' : undefined} onClick={() => setOpen(false)}>{label}</a>
           ))}
         </nav>
         <button className="icon-button" type="button" onClick={toggleTheme} aria-label={dark ? 'Use light theme' : 'Use dark theme'}>

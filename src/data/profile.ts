@@ -17,6 +17,32 @@ export const profile = {
     'I have spent 7+ years building core banking modules, mobile wallet integrations and enterprise software for employers and clients in Bangladesh, Australia and Canada. I work mainly in .NET on the server, and React or Angular in the browser.',
 }
 
+// Every figure here comes from the work history below. Keep them true when you edit.
+export const facts = [
+  { value: '7+', label: 'years building software, since 2019' },
+  { value: '5', label: 'mobile wallets integrated with core banking' },
+  { value: '6', label: 'utility providers connected for bill collection' },
+  { value: '3', label: 'countries: Bangladesh, Australia and Canada' },
+]
+
+export const services = [
+  {
+    title: 'Payment and banking integration',
+    text: 'Connecting core systems to mobile wallets, payment switches, billers, remittance agencies and Stripe.',
+    tools: ['REST', 'SOAP', 'WCF', 'Oracle'],
+  },
+  {
+    title: 'Backend and API development',
+    text: 'Designing secure REST APIs and services, tuning slow databases and supporting them in production.',
+    tools: ['.NET 9', 'ASP.NET Core', 'PostgreSQL', 'SQL Server'],
+  },
+  {
+    title: 'Web and mobile applications',
+    text: 'Building business applications from requirements to release, including data-heavy screens.',
+    tools: ['React', 'Angular', 'React Native', 'Azure DevOps'],
+  },
+]
+
 export interface Route {
   id: string
   label: string

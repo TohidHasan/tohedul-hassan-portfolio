@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Header } from './components/Header'
 import { Portrait } from './components/Portrait'
 import { RouteMap } from './components/RouteMap'
-import { education, experience, languages, profile, projects, skills, training } from './data/profile'
+import { education, experience, facts, languages, profile, projects, services, skills, training } from './data/profile'
 
 function CopyEmail() {
   const [status, setStatus] = useState('Copy address')
@@ -38,6 +38,15 @@ export function App() {
           <Portrait name={profile.name} />
         </section>
 
+        <dl className="facts wrap">
+          {facts.map((f) => (
+            <div key={f.label}>
+              <dt>{f.label}</dt>
+              <dd>{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+
         <section className="payments" id="payments">
           <div className="wrap">
             <div className="section-head">
@@ -69,6 +78,19 @@ export function App() {
               </article>
             ))}
           </div>
+        </section>
+
+        <section className="wrap" id="services">
+          <div className="section-head"><h2>How I can help</h2></div>
+          <ul className="services">
+            {services.map((s) => (
+              <li key={s.title}>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+                <p className="stack">{s.tools.join(', ')}</p>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <section className="wrap" id="experience">
